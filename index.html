@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Georgia, serif;
+  background: linear-gradient(180deg, #071d24, #12483d, #071d24);
+  color: white;
+  text-align: center;
+}
+
+/* Đèn lung linh */
+.lights {
+  font-size: 25px;
+  padding: 15px;
+  letter-spacing: 12px;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px pink; }
+  to { text-shadow: 0 0 20px gold; }
+}
+
+h1 {
+  margin-top: 25px;
+  color: #ffe7a3;
+  font-size: clamp(32px, 7vw, 48px);
+  text-shadow: 0 0 15px #ffcf70;
+}
+
+.subtitle {
+  margin: 15px;
+  font-size: 17px;
+  color: #ffe8d6;
+}
+
+/* Hộp quà */
+.gift-container {
+  margin: 65px auto 20px;
+  width: 180px;
+  height: 180px;
+  cursor: pointer;
+  position: relative;
+  transition: .5s;
+}
+
+.gift {
+  position: absolute;
+  bottom: 0;
+  width: 180px;
+  height: 125px;
+  background: #d92f43;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px #0008;
+}
+
+.gift::before {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 125px;
+  background: #ffd66b;
+  left: 77px;
+}
+
+.lid {
+  position: absolute;
+  width: 200px;
+  height: 35px;
+  background: #f34c58;
+  left: -10px;
+  top: 20px;
+  border-radius: 7px;
+  z-index: 2;
+  transition: .8s;
+}
+
+.bow {
+  position: absolute;
+  top: -10px;
+  left: 65px;
+  font-size: 50px;
+  z-index: 3;
+}
+
+.gift-container:not(.opened) {
+  animation: shake 2s infinite;
+}
+
+@keyframes shake {
+  0%, 90%, 100% { transform: rotate(0); }
+  93% { transform: rotate(-5deg); }
+  96% { transform: rotate(5deg); }
+}
+
+.opened .lid {
+  transform: translateY(-100px) rotate(-20deg);
+  opacity: 0;
+}
+
+.opened {
+  animation: none !important;
+}
+
+.hint {
+  color: #ffe7a3;
+  margin-top: 20px;
+  animation: glow 1.5s infinite alternate;
+}
+
+/* Lá thư */
+.letter {
+  display: none;
+  background: #fff4df;
+  color: #713b35;
+  width: min(88%, 480px);
+  margin: 35px auto;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 30px #ffd6a5;
+  line-height: 1.9;
+  animation: appear 1.2s ease;
+  position: relative;
+  z-index: 5;
+}
+
+.letter h2 {
+  color: #bd3445;
+  margin-bottom: 15px;
+}
+
+.letter p {
+  margin-bottom: 12px;
+}
+
+.signature {
+  color: #bd3445;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Tuyết */
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 10;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Nút nhạc */
+.music {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 30px;
+  background: #ffe5a0;
+  color: #743c32;
+  cursor: pointer;
+  z-index: 20;
+  font-weight: bold;
+}
+
+.footer {
+  margin: 40px 0 30px;
+  color: #ffe7c0;
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="lights">🎄 ✨ 🎄 ✨ 🎄</div>
+
+<h1>Merry Christmas! 🎅</h1>
+
+<p class="subtitle">
+Một món quà nhỏ dành tặng bạn ❤️
+</p>
+
+<div class="gift-container" id="gift" onclick="openGift()">
+  <div class="lid"></div>
+  <div class="bow">🎀</div>
+  <div class="gift"></div>
+</div>
+
+<p class="hint" id="hint">
+🎁 Nhấn vào hộp quà để mở nhé!
+</p>
+
+<div class="letter" id="letter">
+  <h2>💌 Dear You 💌</h2>
+
+  <p>
+    Merry Christmas! 🎄❤️
+  </p>
+
+  <p>
+    Chúc bạn có một mùa Giáng Sinh thật ấm áp,
+    hạnh phúc và tràn ngập tiếng cười.
+  </p>
+
+  <p>
+    Mong rằng mọi điều tốt đẹp nhất sẽ đến với bạn.
+    Dù cuộc sống có đôi lúc khó khăn,
+    hãy luôn mỉm cười và yêu thương bản thân nhé!
+  </p>
+
+  <p>
+    Cảm ơn bạn vì đã xuất hiện trên thế giới này.
+    Hy vọng bạn sẽ luôn gặp được những người
+    thật lòng yêu thương và trân trọng bạn.
+  </p>
+
+  <p>
+    Chúc bạn một mùa Noel an lành,
+    một năm mới thật nhiều may mắn! ✨
+  </p>
+
+  <div class="signature">
+    From: Someone who wishes you happiness ❤️
+  </div>
+</div>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+  🎵 Bật nhạc
+</button>
+
+<audio id="bgMusic" loop>
+  <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+
+<div class="footer">
+  Made with love ♡ Merry Christmas 2026
+</div>
+
+<script>
+
+// Mở quà
+function openGift() {
+  const gift = document.getElementById("gift");
+  const letter = document.getElementById("letter");
+  const hint = document.getElementById("hint");
+
+  if (gift.classList.contains("opened")) return;
+
+  gift.classList.add("opened");
+  hint.style.display = "none";
+
+  setTimeout(() => {
+    letter.style.display = "block";
+  }, 600);
+}
+
+// Tuyết rơi
+function createSnow() {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.innerHTML = "❄";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.opacity = Math.random();
+  snow.style.fontSize = (Math.random() * 15 + 10) + "px";
+  snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(), 10000);
+}
+
+setInterval(createSnow, 180);
+
+// Nhạc Giáng Sinh
+let playing = false;
+
+function toggleMusic() {
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+
+  if (!playing) {
+    music.play().then(() => {
+      playing = true;
+      btn.innerHTML = "🔇 Tắt nhạc";
+    }).catch(() => {
+      alert("Bạn hãy thêm file christmas.mp3 vào cùng thư mục nhé!");
+    });
+  } else {
+    music.pause();
+    playing = false;
+    btn.innerHTML = "🎵 Bật nhạc";
+  }
+}
+
+</script>
+
+</body>
+</html>
